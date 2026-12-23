@@ -23,7 +23,7 @@ export function getScene(sceneId: SceneId): SceneDefinition {
 export const SOLO_STAGES: SoloStage[] = [
   { id: "s01", name: "深夜咖啡馆", sceneId: "cafe", seed: 1201, hint: "先看窗外，再看猫的尾巴" },
   { id: "s02", name: "珊瑚海湾", sceneId: "ocean", seed: 1711, hint: "气泡、条纹、脚蹼都值得盯一眼" },
-  { id: "s03", name: "深空补给站", sceneId: "space", seed: 1907, hint: "火箭窗户和行星环从来不老实" },
+  { id: "s03", name: "深空补给站", sceneId: "space", seed: 1907, hint: "舷窗、金色头盔、卫星天线，还有小行星和星星" },
   { id: "s04", name: "森林营地", sceneId: "camp", seed: 2213, hint: "数一数火苗和萤火虫" },
   { id: "s05", name: "夜班咖啡馆", sceneId: "cafe", seed: 3301, hint: "熟客也会看走眼，慢一点" },
   { id: "s06", name: "深潜海湾", sceneId: "ocean", seed: 4417, hint: "海草与触手最容易混过去" },

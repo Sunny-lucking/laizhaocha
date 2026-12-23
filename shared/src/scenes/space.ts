@@ -90,8 +90,8 @@ function render(side: "left" | "right", diff: ReadonlySet<string>): string {
       <line x1="54" y1="43" x2="54" y2="59" />
     </g>
     <g transform="${on("satellite_dish") ? "translate(72 26) rotate(-40)" : "translate(72 26) rotate(-90)"}">
-      <ellipse cx="0" cy="0" rx="26" ry="12" fill="#e3e8ef" />
-      <line x1="0" y1="0" x2="0" y2="26" stroke="#c9cfd8" stroke-width="4" />
+      <ellipse cx="0" cy="0" rx="26" ry="12" fill="${on("satellite_dish") ? "#ffb347" : "#e3e8ef"}" stroke="${on("satellite_dish") ? "#c97a2b" : "#b9c2cd"}" stroke-width="2" />
+      <line x1="0" y1="0" x2="0" y2="26" stroke="${on("satellite_dish") ? "#ffb347" : "#c9cfd8"}" stroke-width="4" />
     </g>
     <circle cx="72" cy="60" r="4" fill="#ff6b6b" />
   </g>
@@ -119,9 +119,9 @@ function render(side: "left" | "right", diff: ReadonlySet<string>): string {
       <rect x="30" y="156" width="20" height="48" rx="10" transform="rotate(10 30 156)" />
       <rect x="58" y="158" width="20" height="50" rx="10" transform="rotate(-12 58 158)" />
     </g>
-    <circle cx="52" cy="60" r="34" fill="#22314a" />
+    <circle cx="52" cy="60" r="34" fill="${on("helmet_visor") ? "#ffd166" : "#22314a"}" />
     <circle cx="52" cy="60" r="34" fill="none" stroke="#e8edf3" stroke-width="8" />
-    ${on("helmet_visor") ? `<path d="M22 44 q26 -18 52 2" fill="none" stroke="#9fe4ff" stroke-width="6" stroke-linecap="round" opacity=".85" />` : ""}
+    ${on("helmet_visor") ? `<path d="M22 44 q26 -18 52 2" fill="none" stroke="#fff6e0" stroke-width="5" stroke-linecap="round" opacity=".95" />` : ""}
     <rect x="40" y="100" width="26" height="20" rx="8" fill="#ff6b6b" opacity=".85" />
     <circle cx="104" cy="64" r="18" fill="#ff6b6b" opacity=".9" />
     <path d="M104 64 l-22 -14" stroke="#ffb347" stroke-width="4" stroke-linecap="round" />
