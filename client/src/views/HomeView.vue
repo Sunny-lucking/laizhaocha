@@ -2,6 +2,7 @@
 import { ArrowRight, CircleHelp, Sparkles, Swords, Target, Trophy } from "@lucide/vue";
 import { useRouter } from "vue-router";
 import { SOLO_STAGES } from "@spot/shared";
+import { AuthButton } from "@peigexing/auth-kit/vue";
 import BrandMark from "@/components/BrandMark.vue";
 import SoundToggle from "@/components/SoundToggle.vue";
 import { useSoloStore } from "@/stores/solo";
@@ -17,6 +18,7 @@ const solo = useSoloStore();
     <header class="home__nav">
       <BrandMark size="md" subtitle="来找茬 · SPOT THE DIFFERENCE" href="https://123.249.108.2" />
       <div class="home__tools">
+        <AuthButton />
         <button class="icon-btn" type="button" aria-label="查看玩法" @click="ui.openRules">
           <CircleHelp :size="20" :stroke-width="1.8" />
         </button>

@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { ArrowRight, DoorOpen, Loader2, Swords, Users } from "@lucide/vue";
+import { AuthButton, useAuthStore } from "@peigexing/auth-kit/vue";
 import TopBar from "@/components/TopBar.vue";
 import { usePkStore } from "@/stores/pk";
 import { useUiStore } from "@/stores/ui";
 
 const router = useRouter();
 const route = useRoute();
+const auth = useAuthStore();
 const pk = usePkStore();
 const ui = useUiStore();
 
@@ -19,6 +21,15 @@ const error = ref("");
 const creating = ref(false);
 const joining = ref(false);
 const resuming = ref(false);
+
+// 已登录自动填昵称（最多 10 字），未登录由用户自行输入；登录后仍可手动修改
+watch(
+  () => auth.user,
+  (user) => {
+    if (user) nickname.value = user.name.slice(0, 10);
+  },
+  { immediate: true }
+);
 
 // 按钮不因未填昵称/房间码而置灰：点击后再校验并提示，避免用户误以为点不了
 const canCreate = computed(() => !creating.value && !joining.value);
@@ -93,7 +104,11 @@ onMounted(() => {
 
 <template>
   <main class="page">
-    <TopBar title="多人 PK" back-to="/" />
+    <TopBar title="多人 PK" back-to="/">
+      <template #actions>
+        <AuthButton />
+      </template>
+    </TopBar>
 
     <section class="intro">
       <p class="intro__eyebrow"><Swords :size="12" /> 2–4 PLAYERS</p>

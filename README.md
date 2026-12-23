@@ -56,6 +56,7 @@
 | 共享 | `@spot/shared`：类型、Socket 事件契约、场景插画、关卡生成、命中判定 |
 | 样式 | 原生 CSS + 设计变量，无 UI 组件库 |
 | 图标 | `@lucide/vue` |
+| 登录 | `@peigexing/auth-kit`（培歌行统一登录，与黄金矿工等站共享 Cookie） |
 | 测试/截图 | Vitest、socket.io-client、puppeteer-core |
 
 ## 快速开始
@@ -96,6 +97,17 @@ npm start
 | `VITE_PORT` | Vite 开发端口 | `5173` |
 | `VITE_PROXY_TARGET` | Vite 代理的后端地址 | `http://127.0.0.1:3001` |
 | `VITE_SOCKET_URL` | 前端连接独立部署的 Socket.IO 地址 | 同源 |
+| `VITE_AUTH_API_BASE` | 登录接口前缀（同域相对路径时留空） | 空 |
+| `AUTH_VERIFY_URL` | 服务端内网验票地址 | `http://127.0.0.1:8787/api/auth/verify` |
+
+### 登录（可选，不登录也能玩）
+
+接入培歌行统一登录（`@peigexing/auth-kit`，依赖同级目录 `../shared-auth` 构建产物）：
+
+- 首页、多人 PK 顶栏有「登录 / 昵称 + 退出」按钮，弹窗内用邮箱验证码登录；游客可照常闯关、建房。
+- 已登录时 PK 页昵称自动填入（最多 10 字），仍可手动修改；服务端握手时验一次共享 Cookie（`p_session`），昵称留空时可回退为登录用户名。
+- 线上由主站 Nginx 的 `/api/auth` 反代到 8787 端口验票；本地 Vite 已代理 `/api/auth` 到 `http://127.0.0.1:8787`（可用 `VITE_AUTH_TARGET` 覆盖）。
+- 部署时需确保服务器 `/opt/shared-auth/dist` 存在，`npm ci` 会自动软链 `@peigexing/auth-kit`。
 
 ## 项目结构
 

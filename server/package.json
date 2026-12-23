@@ -12,6 +12,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@peigexing/auth-kit": "file:../../shared-auth",
     "@spot/shared": "*",
     "cors": "^2.8.5",
     "express": "^4.21.2",

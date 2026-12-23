@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@lucide/vue": "^1.89.0",
+    "@peigexing/auth-kit": "file:../../shared-auth",
     "@spot/shared": "*",
     "pinia": "^2.3.0",
     "socket.io-client": "^4.8.4",

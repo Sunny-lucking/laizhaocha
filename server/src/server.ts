@@ -8,6 +8,7 @@ import express from "express";
 import { Server } from "socket.io";
 import type { Socket } from "socket.io";
 import type { ActionResult, ClientToServerEvents, ServerToClientEvents } from "@spot/shared";
+import { verifySharedUser, type SharedUser } from "@peigexing/auth-kit/server";
 import { GameError, RoomManager } from "./room-manager.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -65,13 +66,31 @@ export function createGameServer(): GameServer {
     }
   };
 
+  const socketUser = (socket: GameSocket): SharedUser | null =>
+    (socket.data as { user?: SharedUser | null }).user ?? null;
+
+  const withUserName = <T extends { name?: string }>(input: T, user: SharedUser | null): T => {
+    const raw = typeof input?.name === "string" ? input.name.trim() : "";
+    if (raw || !user?.name) return input;
+    return { ...input, name: user.name };
+  };
+
+  // 握手时验一次共享登录态：已登录挂 socket.data.user，游客照常连接
+  io.use(async (socket, next) => {
+    const user = await verifySharedUser(socket.request);
+    (socket.data as { user?: SharedUser | null }).user = user;
+    next();
+  });
+
   io.on("connection", (socket: GameSocket) => {
     socket.on("room:create", (input, ack) => {
-      run(ack, () => roomManager.createRoom(socket.id, input));
+      const user = socketUser(socket);
+      run(ack, () => roomManager.createRoom(socket.id, withUserName(input, user)));
     });
 
     socket.on("room:join", (input, ack) => {
-      run(ack, () => roomManager.joinRoom(socket.id, input));
+      const user = socketUser(socket);
+      run(ack, () => roomManager.joinRoom(socket.id, withUserName(input, user)));
     });
 
     socket.on("room:rejoin", (input, ack) => {
