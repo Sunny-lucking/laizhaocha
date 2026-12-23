@@ -103,7 +103,6 @@ function styleFor(x: number, y: number, r: number): Record<string, string> {
 <template>
   <div class="board">
     <div class="board__frame">
-      <span class="board__tag">原图</span>
       <div class="board__canvas" :class="{ 'is-idle': !active }" @click="pick">
         <div class="board__svg" v-html="leftSvg" />
         <div class="board__layer">
@@ -127,7 +126,6 @@ function styleFor(x: number, y: number, r: number): Record<string, string> {
     </div>
 
     <div class="board__frame">
-      <span class="board__tag board__tag--accent">找不同</span>
       <div class="board__canvas" :class="{ 'is-idle': !active }" @click="pick">
         <div class="board__svg" v-html="rightSvg" />
         <div class="board__layer">
@@ -165,30 +163,6 @@ function styleFor(x: number, y: number, r: number): Record<string, string> {
   overflow: hidden;
   background: var(--paper-deep);
   box-shadow: var(--shadow-sm);
-}
-
-.board__tag {
-  position: absolute;
-  z-index: 2;
-  top: 9px;
-  left: 9px;
-  padding: 3px 9px;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--ink-2);
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 999px;
-  backdrop-filter: blur(6px);
-  pointer-events: none;
-}
-
-.board__tag--accent {
-  color: #fff;
-  background: rgba(255, 43, 78, 0.9);
-  border-color: rgba(255, 43, 78, 0.7);
 }
 
 .board__canvas {
