@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+.vite/
+coverage/
+.env
+.env.local.trash/
+
+# 本地工具与记录（不随代码提交）
+.workbuddy/
+.agent_history/
+.office-claw/
+
+# 临时调试脚本
+scripts/.trash/
