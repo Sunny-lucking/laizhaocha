@@ -2,7 +2,7 @@
 import { computed, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { ArrowRight, DoorOpen, Loader2, Swords, Users } from "@lucide/vue";
-import { AuthButton, useAuthStore } from "@peigexing/auth-kit/vue";
+import { useAuthStore } from "@peigexing/auth-kit/vue";
 import TopBar from "@/components/TopBar.vue";
 import { usePkStore } from "@/stores/pk";
 import { useUiStore } from "@/stores/ui";
@@ -104,11 +104,7 @@ onMounted(() => {
 
 <template>
   <main class="page">
-    <TopBar title="多人 PK" back-to="/">
-      <template #actions>
-        <AuthButton />
-      </template>
-    </TopBar>
+    <TopBar title="多人 PK" back-to="/" />
 
     <section class="intro">
       <p class="intro__eyebrow"><Swords :size="12" /> 2–4 PLAYERS</p>

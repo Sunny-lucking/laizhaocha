@@ -2,9 +2,8 @@
 import { ArrowRight, CircleHelp, Sparkles, Swords, Target, Trophy } from "@lucide/vue";
 import { useRouter } from "vue-router";
 import { SOLO_STAGES } from "@spot/shared";
-import { AuthButton } from "@peigexing/auth-kit/vue";
 import BrandMark from "@/components/BrandMark.vue";
-import SoundToggle from "@/components/SoundToggle.vue";
+import TopBar from "@/components/TopBar.vue";
 import { useSoloStore } from "@/stores/solo";
 import { useUiStore } from "@/stores/ui";
 
@@ -14,18 +13,15 @@ const solo = useSoloStore();
 </script>
 
 <template>
-  <main class="home">
-    <header class="home__nav">
-      <BrandMark size="md" subtitle="来找茬 · SPOT THE DIFFERENCE" href="https://123.249.108.2" />
-      <div class="home__tools">
-        <AuthButton />
-        <button class="icon-btn" type="button" aria-label="查看玩法" @click="ui.openRules">
-          <CircleHelp :size="20" :stroke-width="1.8" />
-        </button>
-        <SoundToggle />
-      </div>
-    </header>
+  <TopBar :back="false">
+    <template #actions>
+      <button class="icon-btn" type="button" aria-label="查看玩法" @click="ui.openRules">
+        <CircleHelp :size="20" :stroke-width="1.8" />
+      </button>
+    </template>
+  </TopBar>
 
+  <main class="home">
     <section class="hero">
       <p class="hero__eyebrow">FIND THE 5 DIFFERENCES</p>
       <h1 class="hero__title">来找<span>茬</span></h1>
@@ -97,19 +93,6 @@ const solo = useSoloStore();
     radial-gradient(circle at 4% 66%, rgba(22, 163, 74, 0.08), transparent 32%),
     #ffffff;
   overflow: hidden;
-}
-
-.home__nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: calc(14px + var(--safe-top)) 0 0;
-}
-
-.home__tools {
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 
 .hero {

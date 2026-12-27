@@ -271,60 +271,17 @@ svg {
   background: var(--line);
 }
 
-/* ---------- 顶栏 ---------- */
-
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  /* 抵消父级 .page 的左右 padding，让顶栏背景横向铺满容器，避免割裂感 */
+/* 共享头部（auth-kit AppHeader）放进带左右内边距的页面时，抵消内边距横向铺满 */
+.page > .px-header {
   margin: 0 -20px;
-  display: grid;
-  grid-template-columns: 44px 1fr auto;
-  align-items: center;
-  gap: 10px;
-  min-height: 62px;
-  padding: calc(8px + var(--safe-top)) 16px 8px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--line);
 }
 
-.topbar--plain {
-  background: var(--paper);
-  backdrop-filter: none;
-  border-bottom-color: transparent;
+.play > .px-header,
+.room > .px-header {
+  margin: 0 -16px;
 }
 
-.topbar__title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-width: 0;
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--ink);
-}
-
-.topbar__title-text {
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.topbar__side {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 44px;
-}
-
-.topbar__side--end {
-  justify-content: flex-end;
-}
+/* ---------- 按钮 ---------- */
 
 .icon-btn {
   display: inline-flex;
