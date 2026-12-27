@@ -25,7 +25,7 @@ const router = useRouter();
 const instance = getCurrentInstance();
 
 const brand = computed<HeaderBrand>(() => ({
-  mark: "行",
+  mark: "茬",
   name: "培歌行",
   sub: props.title || "来找茬 · 眼力挑战",
   to: "https://123.249.108.2",
