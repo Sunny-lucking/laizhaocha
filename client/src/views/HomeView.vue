@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowRight, CircleHelp, Sparkles, Swords, Target, Trophy } from "@lucide/vue";
+import { ArrowRight, Sparkles, Swords, Target, Trophy } from "@lucide/vue";
 import { useRouter } from "vue-router";
 import { SOLO_STAGES } from "@spot/shared";
 import BrandMark from "@/components/BrandMark.vue";
@@ -13,13 +13,7 @@ const solo = useSoloStore();
 </script>
 
 <template>
-  <TopBar :back="false">
-    <template #actions>
-      <button class="icon-btn" type="button" aria-label="查看玩法" @click="ui.openRules">
-        <CircleHelp :size="20" :stroke-width="1.8" />
-      </button>
-    </template>
-  </TopBar>
+  <TopBar :back="false" />
 
   <main class="home">
     <section class="hero">
